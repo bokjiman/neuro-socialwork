@@ -202,7 +202,8 @@ table.log tr.example td { color: var(--muted); }
 table.log tr.upcoming td { background: var(--warm-soft); }
 table.log a.go { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 table.log a.go:hover { text-decoration: underline; }
-table.log a.ttl { color: var(--ink); font-weight: 600; text-decoration: none; }
+table.log .ttl { color: var(--ink); font-weight: 600; text-decoration: none; }
+table.log .pending { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 table.log a.ttl:hover { color: var(--accent); }
 table.log .desc { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.5; }
 .inf { display: inline-block; font-size: 0.66rem; font-weight: 600; color: var(--warm); border: 1px dashed var(--warm); border-radius: 4px; padding: 0 0.35rem; margin-left: 0.3rem; vertical-align: 1px; white-space: nowrap; }
@@ -513,7 +514,8 @@ const MEMBERS = [
 
 /* 공부모임 기록 (최신순). href: 정리 페이지, inf: ["range","presenter"] 중 추정 항목, upcoming: 예정 모임 */
 const SESSIONS = [
-  { no: 7, date: "2026.11.15", range: "5장 후반: 다이애드·알로스타틱 부하", presenter: "김준범", href: "study/s07.html", desc: "11월 15일로 미룬 모임의 미리 보기. 취약한 다이애드, 알로스타틱 부하, 아이가 느끼는 안전.", upcoming: true },
+  { no: 8, date: "2026.11.29", range: "6장 21세기의 영아정신건강", presenter: "전진호", href: "", desc: "", upcoming: true },
+  { no: 7, date: "2026.11.15", range: "5장 후반: 다이애드·알로스타틱 부하", presenter: "김준범", href: "study/s07.html", desc: "조절·조망·반영, 이름·이유·끝, Melanie의 \"괜찮았다\"와 묻지 않는 것의 비용, 통찰 이전의 자기 재건." },
   { no: 6, date: "2026.10.25", range: "5장 전반: 스트레스와 아동기 역경", presenter: "김준범", href: "study/s06.html", desc: "ACE 점수가 세는 것과 세지 않는 것, 켜고 꺼지는 스트레스 반응계, 한국 자료와 완충의 근거." },
   { no: 5, date: "2026.10.11", range: "4장 애착 관계의 역할", presenter: "김혜교", href: "study/s05.html", desc: "내적 작동 모델과 낯선 상황, 성찰 기능, 애착의 신경생물학을 원서·발제·참고자료로 정리." },
   { no: 4, date: "2026.09.13", range: "3장 정동과 정동조절", presenter: "김태호", href: "study/s04.html", desc: "정동의 정의에서 Panksepp, LeDoux, Damasio, 거울뉴런, 무표정 실험까지, 두 사람이 함께 만드는 정동조절." },
@@ -553,7 +555,8 @@ const SCHOLARSHIP = [];
 
 /* 소식 (최신순) */
 const NEWS = [
-  { date: "2026.11.15", text: "7회 모임(5장 후반)은 11월 15일로 미루어 진행합니다." },
+  { date: "2026.11.29", text: "8회 모임에서는 6장 21세기의 영아정신건강을 함께 읽습니다. 발제는 전진호 교수입니다." },
+  { date: "2026.11.15", text: "7회 모임: 5장 후반, 취약한 다이애드와 알로스타틱 부하를 함께 읽었습니다." },
   { date: "2026.11.08", text: "신경사회사업연구회 홈페이지를 열고, 1회부터 6회까지의 모임 정리와 7회 미리 보기를 올렸습니다." },
   { date: "2026.10.25", text: "6회 모임: 5장 전반, 스트레스와 아동기 역경(ACE)을 함께 읽었습니다." },
   { date: "2026.10.11", text: "5회 모임: 4장 애착 관계의 역할을 함께 읽었습니다." },
@@ -586,9 +589,9 @@ const inf = (x, k) => (x.inf || []).includes(k) ? '<span class="inf">추정</spa
 document.getElementById("sessionBody").innerHTML = SESSIONS.map(x => `<tr class="${x.upcoming ? "upcoming" : ""}">
   <td class="no">${String(x.no).padStart(2, "0")}</td>
   <td class="date">${esc(x.date)}${x.upcoming ? '<span class="soon">예정</span>' : ""}</td>
-  <td><a class="ttl" href="${esc(x.href)}">${esc(x.range)}</a>${inf(x, "range")}${x.desc ? `<span class="desc">${esc(x.desc)}</span>` : ""}</td>
+  <td>${x.href ? `<a class="ttl" href="${esc(x.href)}">${esc(x.range)}</a>` : `<span class="ttl">${esc(x.range)}</span>`}${inf(x, "range")}${x.desc ? `<span class="desc">${esc(x.desc)}</span>` : ""}</td>
   <td>${esc(x.presenter)}${inf(x, "presenter")}</td>
-  <td><a class="go" href="${esc(x.href)}">${x.upcoming ? "미리 보기" : "정리 보기"} →</a></td>
+  <td>${x.href ? `<a class="go" href="${esc(x.href)}">${x.upcoming ? "미리 보기" : "정리 보기"} →</a>` : '<span class="pending">준비 중</span>'}</td>
 </tr>`).join("");
 
 document.getElementById("projectList").innerHTML = PROJECTS.map(p => `<article class="project">
